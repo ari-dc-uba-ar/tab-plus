@@ -33,17 +33,18 @@
   "devDependencies": {
     "@types/expect.js": "^0.3.32",
     "@types/mocha": "^10.0.10",
-    "@types/node": "^26.6.3",
+    "@types/node": "^26.6.12",
     "@types/parallel-transform": "^1.1.4",
     "expect.js": "^0.3.1",
     "line-splitter": "^0.8.8",
-    "mocha": "^12.0.2",
-    "multilang": "^1.2.5",
+    "mocha": "^12.0.3",
+    "multilang": "^1.2.11",
     "nyc": "^18.0.0",
     "parallel-transform": "^1.2.0",
-    "qa-control": "^0.11.3",
-    "tsx": "^4.23.15",
-    "typescript": "^5.9.3"
+    "qa-control": "^1.0.4",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.77.0"
   },
   "engines": {
     "node": ">= 22"

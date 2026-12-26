@@ -107,7 +107,7 @@ export function decideSparseColumns(
     const sparseDefaults = new Map<FieldValue, FieldValue>();
     const emptyFields = new Map<FieldValue, EmptyField>();
 
-    fields.forEach(function(field, colIndex){
+    fields.forEach(function(field, colIndex){ // eslint-disable-line complexity
         const name = String(field);
         const original = existingColumnDefs && existingColumnDefs[name];
         const emptyField = original && original.emptyField !== undefined ? original.emptyField : options.emptyField;

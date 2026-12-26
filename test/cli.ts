@@ -5,7 +5,7 @@ import path = require('path');
 import {execFileSync} from 'child_process';
 import * as tabPlus from '../src/tab-plus';
 import {FieldValue} from '../src/tab-plus';
-import {runSparse, main, SparseArgs} from '../src/cli';
+import {runSparse, main, SparseArgs} from '../src/tab-plus-cli';
 
 describe('cli sparse', function(){
     let dir: string;
@@ -180,7 +180,7 @@ describe('cli sparse', function(){
             execFileSync('node', [
                 path.join(__dirname, '../bin/tab-plus.js'), 'sparse', file, '--fixed', 'c2', '--sparse', 'c2'
             ], {encoding: 'utf-8', stdio: 'pipe'});
-        }).to.throwError(function(err: any){
+        }).to.throwError(function(err: Error & {status: number|null, stderr: string}){
             expect(err.status).to.eql(1);
             expect(err.stderr).to.contain('both --fixed and --sparse');
         });
@@ -189,7 +189,7 @@ describe('cli sparse', function(){
     it('a missing FILENAME is rejected by the CLI parser with a non-zero exit code, as a subprocess', function(){
         expect(function(){
             execFileSync('node', [path.join(__dirname, '../bin/tab-plus.js'), 'sparse'], {encoding: 'utf-8', stdio: 'pipe'});
-        }).to.throwError(function(err: any){
+        }).to.throwError(function(err: Error & {status: number|null, stderr: string}){
             expect(err.status).to.eql(1);
         });
     });

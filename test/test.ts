@@ -362,7 +362,7 @@ function flattenLines(): stream.Transform {
         readableObjectMode: true,
         writableObjectMode: true,
         transform(this: stream.Transform, lines: string | string[], _encoding, callback){
-            (Array.isArray(lines) ? lines : [lines]).forEach(function(line){ this.push(line); }, this);
+            (Array.isArray(lines) ? lines : [lines]).forEach(function(this: stream.Transform, line: string){ this.push(line); }, this);
             callback();
         }
     });
